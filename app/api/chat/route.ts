@@ -91,3 +91,24 @@ export function POST(request: Request) {
     return chat;
   });
 }
+
+// Gets {"id": 2, "title": "..."} and renames the chat. Like the first question, the title is cut to 60 characters.
+export function PATCH(request: Request) {
+  return handle(request, async () => {
+    const { id, title } = await request.json();
+    const clean = String(title ?? "").trim().slice(0, 60);
+    if (!clean) throw new Error("The title is empty");
+    const [chat] = await db("UPDATE chats SET title = $2 WHERE id = $1 RETURNING *", [id, clean]);
+    if (!chat) throw new Error(`There is no chat with the id ${id}`);
+    return chat;
+  });
+}
+
+// Gets {"id": 2} and deletes the chat with all its messages.
+export function DELETE(request: Request) {
+  return handle(request, async () => {
+    const { id } = await request.json();
+    await db("DELETE FROM chats WHERE id = $1", [id]);
+    return { deleted: id };
+  });
+}

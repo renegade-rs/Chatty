@@ -66,6 +66,28 @@ export default function Page() {
     }
   }
 
+  async function rename(chat: Chat) {
+    const title = prompt("New name for this chat", chat.title)?.trim();
+    if (!title || title === chat.title) return;
+    try {
+      await api("PATCH", { id: chat.id, title });
+      await load();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function remove(chat: Chat) {
+    if (!confirm(`Delete "${chat.title}"? This cannot be undone.`)) return;
+    try {
+      await api("DELETE", { id: chat.id });
+      if (chat.id === chatId) location.hash = "";
+      await load();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
   async function send(event: FormEvent) {
     event.preventDefault();
     const message = draft.trim();
@@ -107,7 +129,11 @@ export default function Page() {
         <button className="new" disabled={!!waiting} onClick={() => { location.hash = ""; }}><span>+</span> New chat</button>
         <nav>
           {data.chats.map((c) => (
-            <button key={c.id} className={c.id === chatId ? "active" : ""} disabled={!!waiting} onClick={() => { location.hash = String(c.id); }}>{c.title}</button>
+            <div key={c.id} className="chatrow">
+              <button className={c.id === chatId ? "active" : ""} disabled={!!waiting} onClick={() => { location.hash = String(c.id); }}>{c.title}</button>
+              <button className="tool" title="Rename" aria-label="Rename chat" disabled={!!waiting} onClick={() => rename(c)}>✎</button>
+              <button className="tool" title="Delete" aria-label="Delete chat" disabled={!!waiting} onClick={() => remove(c)}>×</button>
+            </div>
           ))}
         </nav>
         <footer>{localStorage.name} · <button onClick={leave}>Log out</button><br />Version {data.version}</footer>

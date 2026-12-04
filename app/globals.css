@@ -58,6 +58,14 @@ nav button {
 }
 nav button:hover { background: #f8ece2; }
 nav button.active { background: #f3e1d3; color: var(--ink); font-weight: 500; }
+/* rename and delete sit beside each chat; they show on hover, and always on touch screens */
+.chatrow { display: flex; align-items: center; border-radius: 10px; }
+.chatrow:hover { background: #f8ece2; }
+.chatrow > button:first-child { flex: 1; min-width: 0; }
+.chatrow .tool { padding: 4px 7px; border-radius: 8px; color: var(--muted); opacity: 0; transition: opacity 0.15s, background 0.15s; }
+.chatrow:hover .tool, .chatrow .tool:focus-visible { opacity: 1; }
+.chatrow .tool:hover:not(:disabled) { background: #f3e1d3; color: var(--ink); }
+@media (hover: none) { .chatrow .tool { opacity: 1; } }
 aside footer { font-size: 12px; line-height: 1.5; color: var(--muted); padding: 10px 8px 0; }
 
 /* the chat */

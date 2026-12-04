@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    g, path { transform-box: fill-box; transform-origin: 50% 100% }
+    .eyes { transform-origin: center; animation: blink 5.3s infinite }
+    .face { animation: look 17s infinite }
+    .tail { transform-origin: 40% 100%; animation: sway 6.5s infinite }
+    .heart { opacity: 0 }
+    /* only where the icon is big: hop, and now and then a little heart */
+    @media (min-width: 60px) {
+      .squirrel { animation: hop 11s infinite }
+      .heart { animation: heart 22s infinite }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    @keyframes blink { 0%, 95%, 100% { transform: none } 97.5% { transform: scaleY(0.1) } }
+    @keyframes look { 0%, 60%, 76%, 100% { transform: none } 62%, 67% { transform: translateX(-3px) } 69%, 74% { transform: translateX(3px) } }
+    @keyframes sway { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+    @keyframes hop {
+      0%, 40%, 49%, 100% { transform: none }
+      41.5% { transform: scale(1.06, 0.9) }
+      43.5% { transform: translateY(-7px) scale(0.97, 1.04) }
+      45.5% { transform: scale(1.05, 0.93) }
+      47% { transform: translateY(-2px) }
+    }
+    @keyframes heart { 0%, 21%, 31%, 100% { opacity: 0; transform: translateY(6px) scale(0.4) } 24%, 28% { opacity: 1; transform: none } 30.5% { opacity: 0; transform: translateY(-3px) } }
+  </style>
+
+  <path class="heart" d="M7 15c-2.6-2-4.4-3.6-4.4-5.5a2.3 2.3 0 0 1 4.4-.9 2.3 2.3 0 0 1 4.4.9c0 1.9-1.8 3.5-4.4 5.5Z" fill="#ff8fa3"/>
+
+  <g class="squirrel">
+    <!-- bushy tail, behind everything -->
+    <g class="tail">
+      <path d="M31 53c17 3 29-8 28-23C58 16 48 8 38 10c3 6 6 12 6 21 0 10-5 17-13 16Z" fill="#e3a05e" stroke="#0d0d0d" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M44 19c4 6 6 10 5 15-1 5-3 9-7 12" fill="none" stroke="#f6d0a4" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- ears, behind the head -->
+    <path d="M13.6 14.4C10.5 10 9 6.5 10.2 5.2 11.5 4 15 7.5 17.3 11Z" fill="#d1813f" stroke="#0d0d0d" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M29.6 11.6C31 6.5 34 4 35.4 5c1.4 1-.4 5.5-3 9.4Z" fill="#d1813f" stroke="#0d0d0d" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- body -->
+    <ellipse cx="24" cy="42" rx="15" ry="13.5" fill="#d1813f" stroke="#0d0d0d" stroke-width="3"/>
+    <ellipse cx="22.5" cy="44" rx="8.5" ry="10" fill="#ffe6cc"/>
+    <ellipse cx="16" cy="53.8" rx="4.2" ry="2.6" fill="#ffe6cc" stroke="#0d0d0d" stroke-width="2.4"/>
+    <ellipse cx="31" cy="53.8" rx="4.2" ry="2.6" fill="#ffe6cc" stroke="#0d0d0d" stroke-width="2.4"/>
+
+    <!-- head -->
+    <circle cx="23" cy="21" r="11.5" fill="#e3a05e" stroke="#0d0d0d" stroke-width="3"/>
+    <path d="M13.9 12.6C11.8 9.6 11 7.2 11.7 6.5c.8-.6 2.9 1.9 4.4 4.1Z" fill="#ffb3c1"/>
+    <path d="M30.5 11.2c.9-3.3 2.4-5 3.3-4.6.9.5.1 3.7-1.5 6.3Z" fill="#ffb3c1"/>
+    <g class="face">
+      <circle cx="15.5" cy="25.5" r="2.4" fill="#ffb3c1"/>
+      <circle cx="30.5" cy="25.5" r="2.4" fill="#ffb3c1"/>
+      <ellipse cx="23" cy="26.2" rx="5" ry="3.6" fill="#ffe6cc"/>
+      <g class="eyes"><circle cx="18.8" cy="20.5" r="2.6" fill="#0d0d0d"/><circle cx="27.2" cy="20.5" r="2.6" fill="#0d0d0d"/></g>
+      <circle cx="23" cy="25" r="1.6" fill="#0d0d0d"/>
+      <path d="M20.6 27.8q2.4 2.2 4.8 0" stroke="#0d0d0d" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- acorn in the front paws -->
+    <g class="acorn">
+      <path d="M23.5 40v-3.4" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M23.5 41.2c3.6 0 5.9 2.6 5.9 5.8 0 3.2-2.6 5.2-5.9 5.2s-5.9-2-5.9-5.2c0-3.2 2.3-5.8 5.9-5.8Z" fill="#d99a5b" stroke="#0d0d0d" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M17.6 42.4c1.3-3 3.4-4.5 5.9-4.5s4.6 1.5 5.9 4.5c-3.9 1.7-7.9 1.7-11.8 0Z" fill="#a9683a" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="16.6" cy="47.8" rx="3.3" ry="2.7" fill="#ffe6cc" stroke="#0d0d0d" stroke-width="2.2"/>
+      <ellipse cx="30.4" cy="47.8" rx="3.3" ry="2.7" fill="#ffe6cc" stroke="#0d0d0d" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>

@@ -13,12 +13,14 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
 body {
-  font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 15px/1.6 var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 button:disabled { cursor: default; }
+/* headings, the brand and the new-chat button use the playful font */
+h1, .brand, .new { font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif; }
 h1 { font-weight: 600; letter-spacing: -0.02em; }
 
 /* the door: asks for the access code */

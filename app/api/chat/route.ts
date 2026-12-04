@@ -20,13 +20,29 @@ async function db(sql: string, values: unknown[] = []) {
   return (await pool.query(sql, values)).rows;
 }
 
-async function askModel(messages: Message[]) {
+// The models of the provider. They are asked for once and then kept. The model from the settings comes first: it is the standard one.
+// If the provider does not answer, the settings model is the only choice, and the next visit asks again.
+let models: Promise<string[]> | undefined;
+function listModels() {
+  models ??= (async () => {
+    const response = await fetch(`${setting("LLM_BASE_URL")}/models`, { headers: { Authorization: `Bearer ${setting("LLM_API_KEY")}` } });
+    if (!response.ok) throw new Error(`The provider listed no models: status ${response.status}`);
+    const { data } = await response.json();
+    return [...new Set([setting("LLM_MODEL"), ...data.map((m: { id: string }) => m.id)])];
+  })().catch(() => {
+    models = undefined;
+    return [setting("LLM_MODEL")];
+  });
+  return models;
+}
+
+async function askModel(messages: Message[], model: string) {
   const prompt = readFileSync(path.join(process.cwd(), "prompt.md"), "utf8");
   const response = await fetch(`${setting("LLM_BASE_URL")}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${setting("LLM_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: setting("LLM_MODEL"),
+      model,
       reasoning_effort: "none", // answer right away: a small model on a laptop thinks for a minute
       messages: [{ role: "system", content: prompt }, ...messages.map(({ role, name, content }) => ({ role, content: name ? `${name}: ${content}` : content }))],
     }),
@@ -53,18 +69,21 @@ async function handle(request: Request, work: () => Promise<object>) {
 export function GET(request: Request) {
   return handle(request, async () => ({
     version: pkg.version,
-    models: [setting("LLM_MODEL")], // what the drop-down on the page shows
+    models: await listModels(), // what the drop-down on the page shows
     chats: await db("SELECT * FROM chats ORDER BY id DESC"),
   }));
 }
 
-// Gets {"id": 2 or null, "name": "...", "message": "...", "model": "..."} and answers with the saved chat. The model is not used yet.
+// Gets {"id": 2 or null, "name": "...", "message": "...", "model": "..."} and answers with the saved chat.
+// A model that the provider does not list is replaced by the standard one.
 export function POST(request: Request) {
   return handle(request, async () => {
-    const { id, name, message } = await request.json();
+    const { id, name, message, model } = await request.json();
+    const known = await listModels();
+    const chosen = known.includes(model) ? model : setting("LLM_MODEL");
     const before: Message[] = id ? (await db("SELECT messages FROM chats WHERE id = $1", [id]))[0].messages : [];
     const question = { role: "user", name, content: message };
-    const answer = { role: "assistant", content: await askModel([...before, question]) };
+    const answer = { role: "assistant", content: await askModel([...before, question], chosen) };
     const added = JSON.stringify([question, answer]);
     const [chat] = id
       ? await db("UPDATE chats SET messages = messages || $2::jsonb WHERE id = $1 RETURNING *", [id, added])
